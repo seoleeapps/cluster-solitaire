@@ -404,7 +404,7 @@ func build_state_sheet(language: String) -> Control:
 		heart.position = Vector2(292 + index * 23, y + 4)
 		root.add_child(heart)
 	y += 100.0
-	var toasts: Array = [["info", "이미 해 본 조합이에요" if ko else "Already tried", Color.WHITE], ["yellow", "한 장만 달라요!" if ko else "One away!", Fonts.INK], ["red", "이대로는 풀 수 없어요" if ko else "No way through from here", Color.WHITE]]
+	var toasts: Array = [["info", "이미 해 본 조합이에요" if ko else "Already tried", Color.WHITE], ["yellow", "한 장만 달라요!" if ko else "3 of 4 match!", Fonts.INK], ["red", "이대로는 풀 수 없어요" if ko else "No way through from here", Color.WHITE]]
 	var x: float = 10.0
 	for toast: Array in toasts:
 		var plate: NinePatchRect = Art.plate(Art.play("toast_" + str(toast[0])), [18, 18, 18, 22])

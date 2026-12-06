@@ -18,8 +18,8 @@ const CELL_MAX := 44.0
 const TICK_SIZE := Vector2(18, 19)
 const TICK_OVERHANG := 5.0
 const MUTED := Color("8a8db5")
-## 공유 글의 범주 난도별 네모(난도 1~4).
-const TIER_SQUARES := ["🟨", "🟩", "🟦", "🟪"]
+## 공유 글의 범주 난도 막대(난도 1~4). 색이 아니라 높이로 난도를 보인다.
+const TIER_BARS := ["▁", "▃", "▅", "▇"]
 
 var host: Control
 ## 고른 날짜. 처음에는 오늘이다.
@@ -268,7 +268,7 @@ func _result_rows(result: Dictionary) -> Control:
 	return box
 
 
-## 결과를 글자로 복사한다. 범주 이름 대신 난도 색 네모로 완성 순서를 보여 정답을 드러내지 않는다.
+## 결과를 글자로 복사한다. 범주 이름 대신 난도 막대로 완성 순서를 보여 정답을 드러내지 않는다.
 func _copy(date: String) -> void:
 	var text: String = share_text(date)
 	if host.copy_text(text):
@@ -278,14 +278,14 @@ func _copy(date: String) -> void:
 		host.show_toast(_t("Could not copy. Try again.", "복사하지 못했어요. 다시 눌러 주세요."), "red")
 
 
-## 공유 글: 제목과 번호, 날짜, 완성 순서의 난도 네모, 실수와 임시 칸과 시간.
+## 공유 글: 제목과 번호, 날짜, 완성 순서의 난도 막대, 실수와 임시 칸과 시간.
 func share_text(date: String) -> String:
 	var result: Dictionary = _session.player.daily_result(date)
-	var squares: PackedStringArray = []
+	var bars: PackedStringArray = []
 	for category: String in result.get("order", []):
-		squares.append(TIER_SQUARES[clampi(_session.catalog.category_tier(category), 1, 4) - 1])
+		bars.append(TIER_BARS[clampi(_session.catalog.category_tier(category), 1, 4) - 1])
 	var lines: PackedStringArray = [
-		_t("Four Alike Daily #%d", "끼리끼리 일일 도전 #%d") % Daily.challenge_number(date), date, "".join(squares),
+		_t("Four Alike Daily #%d", "끼리끼리 일일 도전 #%d") % Daily.challenge_number(date), date, "".join(bars),
 		_t("Mistakes %d · Holds %d · %s", "실수 %d · 임시 칸 %d · %s") % [int(result.get("mistakes", 0)), int(result.get("holds", 0)), host.clock_text(int(result.get("seconds", 0)))],
 	]
 	return "\n".join(lines)

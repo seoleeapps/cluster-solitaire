@@ -1,0 +1,24 @@
+{
+  "$comment": "seoleeapps 저장소라 Seorilabs 중앙 검증기 대상이 아니다. 형식은 중앙 test-plan 스키마와 첫 출시 설계의 보조 필드를 따른다. 문구와 공유 기호만 바꾸므로 바뀐 기능을 개발 환경에서 확인하고(L1), 출시는 포함하지 않는다.",
+  "schemaVersion": 1,
+  "level": "L1",
+  "baseline": null,
+  "changedFeatures": [
+    "core_play",
+    "daily_challenge"
+  ],
+  "environments": [
+    "dev"
+  ],
+  "redesign": false,
+  "foundationRerun": false,
+  "floorOverrides": [],
+  "devRuns": [
+    "npm test",
+    "npm run check:architecture",
+    "python3 tools/bundle.py verify",
+    "python3 tools/check.py --capture --size 390x844",
+    "python3 tools/check.py --capture --size 360x640"
+  ],
+  "release": null
+}
