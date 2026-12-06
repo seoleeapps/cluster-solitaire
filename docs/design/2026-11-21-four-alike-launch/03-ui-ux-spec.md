@@ -104,7 +104,7 @@ flowchart LR
 | 주 행동 | 묶기. 4장을 골랐을 때만 활성. 버튼 안 오른쪽에 `2/4`처럼 고른 수를 보인다 |
 | 보조 행동 | 카드 선택, 임시 칸으로 옮기기(카드 하나를 고른 뒤 빈 칸을 누르거나 끌어다 놓기), 힌트, 되돌리기, 잠긴 칸 열기, 일시정지 |
 | 상태 | 선택 0~4, 임시 칸 0~3과 3번째 칸 잠김·열림, 실수 0~3, 막힌 길 안내 표시, 해결 연출 중(입력 잠금), 일일 도전(부스터 회색, 잠긴 칸 대신 빈 자리 없음 표시) |
-| 문구 | `묶기` / `Group`, `힌트` / `Hint`, `되돌리기` / `Undo`, `임시 칸` / `Holding`, `예비 카드` / `Reserve`, `+1칸` / `+1 slot`, `광고` / `AD`, 토스트 `한 장만 달라요!` / `One away!`, `이미 해 본 조합이에요` / `Already tried`, `이대로는 풀 수 없어요` / `No way through from here` |
+| 문구 | `묶기` / `Group`, `힌트` / `Hint`, `되돌리기` / `Undo`, `임시 칸` / `Holding`, `예비 카드` / `Reserve`, `+1칸` / `+1 slot`, `광고` / `AD`, 토스트 `한 장만 달라요!` / `3 of 4 match!`(2026-12-06 교체, [설계](../2026-12-06-own-share-and-near-miss-text/design.md)), `이미 해 본 조합이에요` / `Already tried`, `이대로는 풀 수 없어요` / `No way through from here` |
 | 분석 | `level_start`, `group_complete`, `mistake`(one_away 여부), `hold_move`, `booster_used`, `stuck_shown`, `dead_end_shown`, `level_end` |
 | 접근성 | 선택은 들림과 테두리와 체크로 구분한다. 완성 순서는 메달 위치로 보인다. 모든 카드에 이름이 있다 |
 

@@ -475,6 +475,11 @@ func resume_in_english() -> void:
 	d.expect_equal("AC-018 play labels are in English", [play.text_of("submit"), play.text_of("hint"), play.text_of("undo"), play.text_of("hold_label"), play.text_of("reserve_label")], ["Group", "Hint", "Undo", "HOLDING", "RESERVE"])
 	play_fit_step("English board")
 	await d.shot("english-board")
+	var one_card_off: Array = pilot.wrong_pick(3)
+	d.step("an almost-right pick exists on the English board", one_card_off.size() == 4)
+	d.step("submit three alike and one other in English", await pilot.submit(one_card_off))
+	d.expect_equal("AC-102 English three-of-four toast", play.toasts.back(), "3 of 4 match!")
+	await d.shot("three-of-four-en", false)
 	d.end()
 
 
@@ -782,6 +787,12 @@ func daily_challenge() -> void:
 	var order: Array = player().daily_result(clock.date)["order"]
 	d.step("copy the result", await d.tap(b("copy")) and clipboard.size() == 1 and clipboard.back().contains("#1"))
 	d.step("the shared text does not give away the categories", not clipboard.back().contains(main.session.catalog.category_name(order[0], "ko")))
+	var shared_lines: PackedStringArray = clipboard.back().split("\n")
+	var expected_bars: String = ""
+	for category: String in order:
+		expected_bars += ["▁", "▃", "▅", "▇"][clampi(main.session.catalog.category_tier(category), 1, 4) - 1]
+	d.expect_equal("AC-101 the third line shows difficulty bars in solved order", shared_lines[2] if shared_lines.size() > 2 else "", expected_bars)
+	d.step("AC-101 the shared text has no colored squares", not ["🟨", "🟩", "🟦", "🟪"].any(func(square: String) -> bool: return clipboard.back().contains(square)))
 	d.expect_equal("share is reported", recorder.last("share"), {"mode": "daily", "level": 1})
 	await d.shot("daily-done")
 	# 이틀 뒤: 어제를 놓쳐 연속 기록이 끊겼고, 놓친 날은 다시 풀 수 있지만 연속 기록에 들어가지 않는다.

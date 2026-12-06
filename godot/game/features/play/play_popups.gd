@@ -22,6 +22,9 @@ const COUNT_SECONDS := 0.6
 const FLYING_COINS := 6
 ## 실패 창에서 코인이 모자라 이어 갈 수 없는 상태.
 const WAY_SHORT := "short"
+## 네 장 가운데 세 장이 맞은 오답의 안내(영어, 한국어). 플레이 토스트와 튜토리얼 끝 카드가 같이 쓴다.
+const NEAR_MISS_EN := "3 of 4 match!"
+const NEAR_MISS_KO := "한 장만 달라요!"
 
 ## 실패 창에 펼쳐 보인 남은 묶음의 범주(판의 순서).
 var revealed: Array = []
@@ -469,7 +472,7 @@ func tutorial_done(outcome: Dictionary) -> Control:
 	var near := PanelContainer.new()
 	near.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	near.add_theme_stylebox_override("panel", Art.box(Art.play("toast_yellow"), [18, 18, 18, 22], [16, 5, 16, 9]))
-	near.add_child(Fonts.text(_t("One away!", "한 장만 달라요!"), Fonts.display(700), 15, Fonts.INK))
+	near.add_child(Fonts.text(_t(NEAR_MISS_EN, NEAR_MISS_KO), Fonts.display(700), 15, Fonts.INK))
 	lines.add_child(near)
 	lines.add_child(_note(_t("When three of your four match, we tell you.", "네 장 가운데 세 장이 맞으면 알려 줘요.")))
 

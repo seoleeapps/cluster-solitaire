@@ -1057,7 +1057,7 @@ func _resolve_miss(outcome: Dictionary, cards: Array) -> void:
 	audio.vibrate_twice(15)
 	_break_heart(board.mistakes() - 1)
 	if near:
-		show_toast(tr_text("One away!", "한 장만 달라요!"), TOAST_NEAR)
+		show_toast(tr_text(Popups.NEAR_MISS_EN, Popups.NEAR_MISS_KO), TOAST_NEAR)
 	if not Juice.reduced_motion:
 		await get_tree().create_timer(0.3).timeout
 		if token != _round_token or not is_inside_tree():
